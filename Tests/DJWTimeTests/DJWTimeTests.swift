@@ -3,11 +3,12 @@ import XCTest
 
 final class DJWTimeTests: XCTestCase {
     
+    var turnBack:TurnBack?
     func testTime(){
         let expectation = self.expectation(description: "CounterTest")
         
         var counter = 0
-        let t = TurnBack(duration: 0.1) {
+        turnBack = TurnBack(duration: 0.1) {
             counter += 1
             print("counter: \(counter)")
         }.repeatation(times: 10).start()
@@ -24,7 +25,7 @@ final class DJWTimeTests: XCTestCase {
         let expectation = self.expectation(description: "CounterTest2")
 
         var counter = 0
-        TurnBack(duration: 1.0) {
+        _ = TurnBack(duration: 1.0) {
             counter += 1
             print("single: \(counter)")
         }.start()

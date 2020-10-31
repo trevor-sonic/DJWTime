@@ -16,7 +16,7 @@ public class TurnBack{
         }
         return self
     }
-    public func start(){
+    public func start()->Self{
         timer?.invalidate()
         Timer.scheduledTimer(
             timeInterval: duration,
@@ -24,6 +24,7 @@ public class TurnBack{
             selector: #selector(fireTimer),
             userInfo: nil,
             repeats: true)
+        return self
     }
     public func stop(){
         timer?.invalidate()
